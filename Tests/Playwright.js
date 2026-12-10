@@ -5,7 +5,7 @@ import {createServer} from "node:http";
 import {join} from "node:path";
 import process from "node:process";
 import {setTimeout} from "node:timers/promises";
-import {firefox} from "playwright";
+import {chromium} from "playwright";
 import handler from "serve-handler";
 
 // Deploy the test assets.
@@ -50,7 +50,7 @@ const server = createServer((req, res) => handler(req, res, {public: directory})
 server.listen({host: "127.0.0.1", port: 0}, async () => {
 
 	// Start the browser.
-	await using browser = await firefox.launch();
+	await using browser = await chromium.launch();
 	await using page = await browser.newPage();
 
 	page.on("pageerror", error => console.error(error));
